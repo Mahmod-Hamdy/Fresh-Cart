@@ -1,5 +1,5 @@
 "use client";
-import { useContext,useEffect, useId, useState } from "react";
+import { useContext,useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import Form from "next/form";
 import {
@@ -114,10 +114,20 @@ const isLoading = !mounted || status === "loading";
 const cartCount = mounted ? numOfCartItems : 0;
 const wishCount = mounted ? numOfWishList : 0;
 
+const headerRef = useRef<HTMLElement>(null);
+
+useEffect(() => {
+  if (!isMenuOpen) return;
+  const handleClick = (e: PointerEvent) => {
+    if (!headerRef.current?.contains(e.target as Node)) closeMenu();
+  };
+  document.addEventListener("pointerdown", handleClick);
+  return () => document.removeEventListener("pointerdown", handleClick);
+}, [isMenuOpen]);
 
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b py-1 border-gray-200 bg-white shadow-sm">
+    <header ref={headerRef} className="sticky top-0 z-40 w-full border-b py-1 border-gray-200 bg-white shadow-sm">
       <div className="container mx-auto px-4">
         {/* Main row */}
         <div className="flex h-16 items-center gap-4 lg:gap-6">
@@ -309,6 +319,7 @@ const wishCount = mounted ? numOfWishList : 0;
             </ul>
             <ul className="mt-2 flex flex-col border-t border-gray-200 pt-2 text-sm font-medium">
               <Link
+              onClick={closeMenu}
                 href="/allorders"
                 aria-label="Orders"
                 className={`flex items-center gap-3 rounded-md px-2 py-2.5 text-gray-700 transition-colors hover:bg-gray-50 hover:text-green-600`}
@@ -319,6 +330,7 @@ const wishCount = mounted ? numOfWishList : 0;
                 </span>
               </Link>
             <Link
+            onClick={closeMenu}
                 href="/wishlist"
                 aria-label="Orders"
                 className={`flex flex-row items-center gap-2 rounded-md px-2 py-2.5 text-gray-700 transition-colors hover:bg-gray-50 hover:text-green-600`}
@@ -339,6 +351,7 @@ const wishCount = mounted ? numOfWishList : 0;
                 </div>
               </Link>
             <Link
+            onClick={closeMenu}
                 href="/cart"
                 aria-label="Cart"
                 className={`flex items-center gap-2 rounded-md px-2 py-2.5 text-gray-700 transition-colors hover:bg-gray-50 hover:text-green-600`}

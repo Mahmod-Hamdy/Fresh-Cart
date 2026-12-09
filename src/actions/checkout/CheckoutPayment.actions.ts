@@ -8,6 +8,7 @@ export async function onlinePaymentMethod(cartId:string,shippingAddress:Checkout
     const myToken = await getMyToken()
     // const response = await fetch(`${baseUrl}/api/v1/orders/checkout-session/${cartId}?url=http://localhost:3000`,{
     const response = await fetch(`${baseUrl}/api/v1/orders/checkout-session/${cartId}?url=${process.env.NEXTAUTH_URL}`,{
+        method: "POST",
         body:JSON.stringify({shippingAddress}),
         headers:{
             token : myToken,
