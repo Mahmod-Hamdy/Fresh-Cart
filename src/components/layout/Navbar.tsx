@@ -359,6 +359,18 @@ const wishCount = mounted ? numOfWishList : 0;
                 </div>
               </Link>
             </ul>
+            {!isLoading && status !== "authenticated" && (
+              <div className="mt-2 border-t border-gray-200 pt-3">
+                <Link
+                  href="/login"
+                  onClick={closeMenu}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-green-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-green-700"
+                >
+                  <User aria-hidden="true" className="size-4" />
+                  Sign In
+                </Link>
+              </div>
+            )}
           </nav>
         </div>
       )}
