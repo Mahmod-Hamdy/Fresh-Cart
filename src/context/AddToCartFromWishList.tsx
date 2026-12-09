@@ -24,6 +24,7 @@ export default function AddToCartFromWishListProvider({children}:{children:React
         setIsInCart(response.data?.products??[])
         } catch (error) {
             console.log(error)
+            throw error
         }
     }
     useEffect(()=>{

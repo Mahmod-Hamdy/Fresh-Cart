@@ -19,14 +19,14 @@ export default function AddToCartButton({productId}:{productId:string}) {
         try {
             const response = await addThisProductToCartItems(id)
             console.log(response);
-            toast.success(response?.message)
-            getNumOfCartItems()
-        } catch (error : unknown) {
-          if (error instanceof Error) {
-        toast.error(error.message)
-    } else {
-        toast.error("Something went wrong")
-    }
+            if (response?.status === "success") {
+    toast.success(response.message)
+    getNumOfCartItems()
+} else {
+    toast.error(response?.message ?? "Please login to add This product to your cart")
+}
+        } catch (error) {
+          console.log(error)
         }
         finally{
             setIsLoading(false)
