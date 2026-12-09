@@ -163,7 +163,7 @@ export default function HeroCarousel({
         type="button"
         aria-label="Previous slide"
         onClick={goToPrevious}
-        className={`absolute top-1/2 left-2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/25 text-white backdrop-blur-sm transition-colors hover:bg-white/40 sm:left-4 sm:size-11 lg:left-6 ${focusRing}`}
+        className={`absolute inset-y-0 my-auto left-2 flex size-9  items-center justify-center rounded-full bg-white/25 text-white backdrop-blur-sm transition-colors hover:bg-white/40 sm:left-4 sm:size-11 lg:left-6 ${focusRing}`}
       >
         <ChevronLeft aria-hidden="true" className="size-5 sm:size-6" />
       </Button>
@@ -171,7 +171,7 @@ export default function HeroCarousel({
         type="button"
         aria-label="Next slide"
         onClick={goToNext}
-        className={`absolute top-1/2 right-2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/25 text-white backdrop-blur-sm transition-colors hover:bg-white/40 sm:right-4 sm:size-11 lg:right-6 ${focusRing}`}
+        className={`absolute right-2 flex size-9 inset-y-0 my-auto items-center justify-center rounded-full bg-white/25 text-white backdrop-blur-sm transition-colors hover:bg-white/40 sm:right-4 sm:size-11 lg:right-6 ${focusRing}`}
       >
         <ChevronRight aria-hidden="true" className="size-5 sm:size-6" />
       </Button>

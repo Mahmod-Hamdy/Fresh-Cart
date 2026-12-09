@@ -50,7 +50,7 @@ export default function NewsletterForm() {
           aria-invalid={status === "invalid"}
           aria-describedby={status !== "idle" ? messageId : undefined}
           onChange={() => status !== "idle" && setStatus("idle")}
-          className="h-12 w-full min-w-0 flex-1 rounded-xl border border-gray-200 bg-white px-4 text-sm text-slate-900 placeholder:text-gray-400 focus:border-green-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-600/30 aria-invalid:border-red-500"
+          className="h-12 w-full min-w-0 flex-1 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-gray-400 focus:border-green-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-600/30 aria-invalid:border-red-500"
         />
         <button
           type="submit"
