@@ -14,10 +14,14 @@ export default function CartContextProvider({children}:{children:React.ReactNode
   const [numOfCartItems, setNumOfCartItems] = useState(0);
   const {status} = useSession();
   async function getNumOfCartItems(){
+        if (status !== "authenticated") {
+            setNumOfCartItems(0)
+            return
+        }
         try {
             const response:UserCartInterface = await getUserCart()
             console.log(response.numOfCartItems)
-            const noOfItemsInAllCarts = response.data.products.reduce((acc,product)=>acc + product.count,0 )
+            const noOfItemsInAllCarts = (response.data?.products ?? []).reduce((acc,product)=>acc + product.count,0 )
             setNumOfCartItems(noOfItemsInAllCarts)
         } catch (error) {
             console.log(error)
