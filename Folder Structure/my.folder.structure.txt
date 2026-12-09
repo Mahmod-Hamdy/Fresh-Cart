@@ -1,0 +1,317 @@
+fresh-cart/
+├── Folder Structure/
+│   └── my.folder.structure.txt          # this file
+│
+├── public/                              # (empty)
+│
+├── src/
+│   ├── app/                             # ROUTING ONLY: pages
+│   │   ├── layout.tsx                   # <html>, fonts, Providers, TopBar, Navbar, Footer
+│   │   ├── page.tsx                     # Home  →  /
+│   │   ├── globals.css
+│   │   ├── icon.png                     # favicon
+│   │   ├── loading.tsx
+│   │   ├── not-found.tsx                # 404
+│   │   │
+│   │   ├── products/
+│   │   │   ├── page.tsx                 # All Products  →  /products
+│   │   │   └── [id]/page.tsx            # Product Details  →  /products/:id
+│   │   ├── categories/
+│   │   │   ├── page.tsx                 # All Categories  →  /categories
+│   │   │   ├── beautyandhealth/page.tsx
+│   │   │   ├── electronics/page.tsx
+│   │   │   ├── menfashion/page.tsx
+│   │   │   └── womenfashion/page.tsx
+│   │   ├── brands/page.tsx              # All Brands  →  /brands
+│   │   ├── cart/page.tsx                # Shopping Cart  (protected)
+│   │   ├── wishlist/page.tsx            # Wish List  (protected)
+│   │   ├── checkout/page.tsx            # Checkout: cash / online payment
+│   │   ├── allorders/page.tsx           # My Orders  (protected)
+│   │   │
+│   │   ├── login/page.tsx               # guest-only
+│   │   ├── signup/page.tsx              # guest-only
+│   │   ├── forgetpassword/
+│   │   │   ├── layout.tsx
+│   │   │   └── page.tsx                 # steps: email → code → new password → success
+│   │   │
+│   │   ├── (setting)/                   # account settings (route group)
+│   │   │   ├── layout.tsx               # HeaderOfSitting + SideBar
+│   │   │   ├── addresses/page.tsx       # My Addresses  →  /addresses
+│   │   │   └── profile/page.tsx         # Profile + Change Password  →  /profile
+│   │   │
+│   │   ├── contactus/page.tsx
+│   │   ├── privacypolicy/page.tsx
+│   │   ├── termsofservices/page.tsx
+│   │   │
+│   │   └── api/auth/[...nextauth]/route.ts   # NextAuth handler
+│   │
+│   ├── actions/                         # SERVER ACTIONS (need user token)
+│   │   ├── cart/
+│   │   │   ├── cart.actions.ts                  # add to cart
+│   │   │   ├── getUserCart.actions.ts
+│   │   │   ├── updateUserCart.actions.ts        # update quantity
+│   │   │   ├── deleteProductFromCart.actions.ts
+│   │   │   └── clearCart.actions.ts
+│   │   ├── wish list/
+│   │   │   ├── wishList.actions.ts              # add to wish list
+│   │   │   ├── getItemsFromWishList.actions.ts
+│   │   │   └── removeItemFromWishList.ts
+│   │   ├── checkout/
+│   │   │   ├── cashOnDeliverPayment.actions.ts
+│   │   │   └── CheckoutPayment.actions.ts       # online payment (Stripe session)
+│   │   ├── profile and address/
+│   │   │   ├── address/
+│   │   │   │   ├── addAddress.action.ts
+│   │   │   │   ├── getAllAddressesForUser.action.ts
+│   │   │   │   ├── getSpecificAddress.action.ts
+│   │   │   │   └── removeAddress.action.ts
+│   │   │   └── profile/
+│   │   │       ├── updateLoggedUserData.actions.ts
+│   │   │       └── updateLoggedUserPassword.actions.ts
+│   │   └── id of user/
+│   │       └── getIDOfUser.action.ts
+│   │
+│   ├── services/                        # DATA FETCHING (public API calls)
+│   │   ├── home/
+│   │   │   ├── category.service.ts
+│   │   │   └── featuredProducts.service.ts
+│   │   ├── all products/
+│   │   │   └── allProduct.servives.ts
+│   │   ├── productDetails/
+│   │   │   └── productDetails.servie.ts
+│   │   ├── reviews/
+│   │   │   ├── getAllReviews.services.ts
+│   │   │   └── getReviewsForSpecificProduct.services.ts
+│   │   ├── all categories/
+│   │   │   └── getAllcategories.services.ts
+│   │   ├── brands/
+│   │   │   └── getAllBrands.services.ts
+│   │   ├── myAllOrders/
+│   │   │   └── getUserOrders.services.ts
+│   │   ├── log-in/
+│   │   │   └── login.services.ts
+│   │   ├── sign-up/
+│   │   │   └── sendRegisterData.services.ts
+│   │   └── forget password/
+│   │       ├── postForgetPassword.services.ts
+│   │       ├── postVerifyResetCode.services.ts
+│   │       └── putResetPassword.services.ts
+│   │
+│   ├── components/
+│   │   ├── ui/                          # shadcn/ui primitives
+│   │   │   ├── badge.tsx
+│   │   │   ├── breadcrumb.tsx
+│   │   │   ├── button.tsx
+│   │   │   ├── card.tsx
+│   │   │   ├── collapsible.tsx
+│   │   │   ├── dialog.tsx
+│   │   │   ├── dropdown-menu.tsx
+│   │   │   ├── field.tsx
+│   │   │   ├── input.tsx
+│   │   │   ├── label.tsx
+│   │   │   ├── separator.tsx
+│   │   │   ├── spinner.tsx
+│   │   │   └── tabs.tsx
+│   │   ├── layout/
+│   │   │   ├── TopBar.tsx
+│   │   │   ├── Navbar.tsx
+│   │   │   └── Footer.tsx
+│   │   ├── shared/                      # used in more than one page
+│   │   │   ├── AddToCartButton.tsx
+│   │   │   ├── AddToWishListButton.tsx
+│   │   │   ├── GoBackButton.tsx
+│   │   │   └── PlusAndMinusBtn.tsx
+│   │   ├── name-in-topbar/
+│   │   │   └── NameOfUserInTopBar.tsx
+│   │   ├── profile-icon/
+│   │   │   └── ProfileInformation.tsx
+│   │   │
+│   │   ├── home/
+│   │   │   ├── Carousel/
+│   │   │   │   ├── HeroCarousel.tsx
+│   │   │   │   └── heroSlides.ts
+│   │   │   ├── StoreBenefits/
+│   │   │   │   ├── Store.Benefits.tsx
+│   │   │   │   └── storeBenefits.ts
+│   │   │   ├── ShopByCategory/
+│   │   │   │   └── ShopByCategory.tsx
+│   │   │   ├── PromotionalOffers/
+│   │   │   │   ├── Promotional.Offers.tsx
+│   │   │   │   └── promotionalOffers.ts
+│   │   │   ├── featured-products/
+│   │   │   │   ├── FeaturedProducts.tsx
+│   │   │   │   └── FeaturedProductsSkeleton.tsx
+│   │   │   └── NewsletterAppPromo/
+│   │   │       ├── NewsletterAppPromo.tsx
+│   │   │       ├── NewsletterForm.tsx
+│   │   │       └── newsletter.AppPromo.ts
+│   │   │
+│   │   ├── products/
+│   │   │   ├── all product header/
+│   │   │   │   └── AllProductsHeader.tsx
+│   │   │   └── all product cards/
+│   │   │       ├── AllProductCards.tsx
+│   │   │       └── AllProductCartSkeleton.tsx
+│   │   ├── product details/
+│   │   │   ├── SwiperOfProductDetails.tsx
+│   │   │   ├── ProductCount.tsx
+│   │   │   ├── AddToCartBtn.tsx
+│   │   │   └── AddToWishList.tsx
+│   │   ├── rating in product/
+│   │   │   └── RatingOfProduct.tsx
+│   │   │
+│   │   ├── all categories/
+│   │   │   ├── AllCategoriesHeader.tsx
+│   │   │   └── AllCategoriesCard.tsx
+│   │   ├── specific category/
+│   │   │   ├── beauty and health/
+│   │   │   │   ├── BeautyAndHealth.tsx
+│   │   │   │   ├── FilterOfBeautyAndHealth.tsx
+│   │   │   │   └── NoProductFoundOfBeauty.tsx
+│   │   │   ├── electronics/
+│   │   │   │   ├── Electronics.tsx
+│   │   │   │   ├── FilterOfElectronics.tsx
+│   │   │   │   └── NoProductFoundElectronics.tsx
+│   │   │   ├── men fashion/
+│   │   │   │   ├── MenFashion.tsx
+│   │   │   │   ├── FilterOfMenFashion.tsx
+│   │   │   │   └── NoProductFoundMen.tsx
+│   │   │   └── women fashion/
+│   │   │       ├── WomenFashion.tsx
+│   │   │       ├── FilterOfWomenFashion.tsx
+│   │   │       └── NoProductFoundWomen.tsx
+│   │   ├── brands/
+│   │   │   ├── HeaderOfBrands.tsx
+│   │   │   └── AllBrandsCard.tsx
+│   │   │
+│   │   ├── cart/
+│   │   │   ├── my empty cart/
+│   │   │   │   └── MyEmptyCart.tsx
+│   │   │   ├── my full cart/
+│   │   │   │   └── MyFullCart.tsx
+│   │   │   └── order summary/
+│   │   │       └── MyOrderSummary.tsx
+│   │   ├── wish list/
+│   │   │   ├── empty wish list/
+│   │   │   │   └── EmptyWishList.tsx
+│   │   │   └── full wish list/
+│   │   │       └── FullWishList.tsx
+│   │   ├── checkout/
+│   │   │   └── header of checkout/
+│   │   │       └── HeaderOfCheckOut.tsx
+│   │   ├── all orders/
+│   │   │   ├── header of all orders/
+│   │   │   │   └── HeaderOfAllOrders.tsx
+│   │   │   ├── my all orders/
+│   │   │   │   └── MyAllOrders.tsx
+│   │   │   └── no orders yet/
+│   │   │       └── NoOrdersYet.tsx
+│   │   │
+│   │   ├── login/
+│   │   │   └── Login Form/
+│   │   │       └── LoginForm.tsx
+│   │   ├── sign up/
+│   │   │   └── Registeration Form/
+│   │   │       └── RegisterForm.tsx
+│   │   ├── forget password/
+│   │   │   ├── email address/
+│   │   │   │   └── Email.tsx                        # step 1
+│   │   │   ├── verification code/
+│   │   │   │   └── VerificationCode.tsx             # step 2
+│   │   │   ├── reset password/
+│   │   │   │   └── ResetPassword.tsx                # step 3
+│   │   │   └── password successfully reset/
+│   │   │       └── PasswordSuccessfullyReset.tsx    # step 4
+│   │   │
+│   │   └── setting/
+│   │       ├── header of sitting/
+│   │       │   └── HeaderOfSitting.tsx
+│   │       ├── side bar/
+│   │       │   └── SideBar.tsx                      # My Addresses / Settings
+│   │       ├── address/
+│   │       │   ├── header of address/
+│   │       │   │   └── HeaderOfMyAddresses.tsx
+│   │       │   ├── add address Dialog button/
+│   │       │   │   └── AddAddressDialogButton.tsx
+│   │       │   ├── address information/
+│   │       │   │   └── AddressInformation.tsx
+│   │       │   └── no address yet/
+│   │       │       └── NoAddressYet.tsx
+│   │       └── profile/
+│   │           ├── header of profile/
+│   │           │   └── HeaderOfProfile.tsx
+│   │           ├── Profile Information/
+│   │           │   ├── ProfileInformation.tsx
+│   │           │   └── ProfileInformationForm.tsx
+│   │           └── change password/
+│   │               └── ChangePassword.tsx
+│   │
+│   ├── context/                         # React Context providers
+│   │   ├── AuthContext.tsx
+│   │   ├── CartContext.tsx              # cart count (navbar badge)
+│   │   ├── WishListContext.tsx
+│   │   └── AddToCartFromWishList.tsx
+│   │
+│   ├── lib/
+│   │   ├── Schemas/                     # zod schemas
+│   │   │   ├── Login Schema/
+│   │   │   │   └── loginSchema.ts
+│   │   │   ├── Register Schema/
+│   │   │   │   └── registerSchema.ts
+│   │   │   ├── forget password/
+│   │   │   │   ├── emailSchema.ts
+│   │   │   │   ├── resetCodeSchema.ts
+│   │   │   │   └── resetPasswordSchema.ts
+│   │   │   ├── Address Schema/
+│   │   │   │   └── addressSchema.ts
+│   │   │   ├── Checkout Schema/
+│   │   │   │   └── checkout.schema.ts
+│   │   │   ├── Profile Information Schema/
+│   │   │   │   └── profileInformationSchema.ts
+│   │   │   └── update logged user password schema/
+│   │   │       └── changeUserPasswordSchema.ts
+│   │   ├── nextAuthOptionsForLogIn.ts   # NextAuth config
+│   │   ├── authToken.ts                 # getMyToken(): reads the session cookie
+│   │   └── utils.ts                     # cn()
+│   │
+│   ├── types/                           # TypeScript types
+│   │   ├── home/
+│   │   │   ├── allCategories.type.ts
+│   │   │   └── featuredProducts.type.ts
+│   │   ├── all product/
+│   │   │   └── allProduct.type.ts
+│   │   ├── productDetails/
+│   │   │   └── productDetails.type.ts
+│   │   ├── reviews/
+│   │   │   └── reviewsForSpecificProduct.type.ts
+│   │   ├── all categories/
+│   │   │   └── allCategories.type.ts
+│   │   ├── brands/
+│   │   │   └── allBrands.type.ts
+│   │   ├── cart/
+│   │   │   └── userCart.type.ts
+│   │   ├── wish list/
+│   │   │   └── wishList.types.ts
+│   │   ├── all orders/
+│   │   │   └── allOrders.types.ts
+│   │   ├── address/
+│   │   │   └── address.type.ts
+│   │   └── next-auth.d.ts               # extends NextAuth Session / JWT types
+│   │
+│   ├── assets/                          # (empty)
+│   ├── hooks/                           # (empty)
+│   └── proxy.ts                         # route protection: /cart, /wishlist, /allorders,
+│                                        # and redirects logged-in users away from /login, /signup
+│
+├── .env                                 # API URL, NEXTAUTH_SECRET, NEXTAUTH_URL ...
+├── .gitignore
+├── AGENTS.md
+├── components.json                      # shadcn/ui config
+├── eslint.config.mjs
+├── next.config.ts
+├── next-env.d.ts
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── test.ts
+└── README.md
