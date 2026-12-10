@@ -27,15 +27,24 @@ export default function AddToCartBtn({productId,count=1}:{productId:string,count
                 await updateProductCartForUser(id, cartItem.count - 1 + count)
             }
         }
-        toast.success(response?.message)
-        getNumOfCartItems()
-    } catch (error : unknown) {
-        if (error instanceof Error) {
-        toast.error(error.message)
-    } else {
-        toast.error("Something went wrong")
-    }
+    //     toast.success(response?.message)
+    //     getNumOfCartItems()
+    // } catch (error : unknown) {
+    //     if (error instanceof Error) {
+    //     toast.error(error.message)
+    // } else {
+    //     toast.error("Something went wrong")
+    // }
+     if (response?.status === "success"){
+            toast.success(response.message)
+            getNumOfCartItems()
+        }else {
+            toast.error(response?.message ?? "Please login to add This product to your cart")
         }
+    } catch (error) {
+        console.log(error)
+        }
+        
         finally{
             setIsLoading(false)
         }

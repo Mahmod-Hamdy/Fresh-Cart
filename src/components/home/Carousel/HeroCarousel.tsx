@@ -109,7 +109,7 @@ export default function HeroCarousel({
       {/* Slides */}
       <div
         aria-live={isAutoPlaying ? "off" : "polite"}
-        className="relative h-[320px] sm:h-[380px] lg:h-[440px]"
+        className="relative h-80 sm:h-95 lg:h-110"
       >
         {heroSlides.map((slide, index) => {
           const isActive = index === activeIndex;

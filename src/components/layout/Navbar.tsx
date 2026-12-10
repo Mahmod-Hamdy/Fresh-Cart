@@ -317,7 +317,7 @@ useEffect(() => {
                 </li>
               ))}
             </ul>
-            <ul className="mt-2 flex flex-col border-t border-gray-200 pt-2 text-sm font-medium">
+            {/* <ul className="mt-2 flex flex-col border-t border-gray-200 pt-2 text-sm font-medium">
               <Link
               onClick={closeMenu}
                 href="/allorders"
@@ -371,7 +371,7 @@ useEffect(() => {
                 }
                 </div>
               </Link>
-            </ul>
+            </ul> */}
             {!isLoading && status !== "authenticated" && (
               <div className="mt-2 border-t border-gray-200 pt-3">
                 <Link

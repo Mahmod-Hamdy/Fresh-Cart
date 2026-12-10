@@ -4,6 +4,7 @@ import "./globals.css";
 import TopBar from './../components/layout/TopBar';
 import Navbar from './../components/layout/Navbar';
 import Footer from './../components/layout/Footer';
+import BottomNavBar from './../components/layout/BottomNavBar';
 import { Toaster } from 'sonner';
 import AuthContextProvider from "@/context/AuthContext";
 import { Suspense } from "react";
@@ -75,6 +76,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         {children}
         <Footer/>
+        <Suspense fallback={<div className="h-18.25 border-t" />}>
+        <BottomNavBar/>
+        </Suspense>
         </AddToCartFromWishListProvider>
         </WishListContextProvider>
         </CartContextProvider>
